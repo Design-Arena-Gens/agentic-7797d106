@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hello World Test</title>
+  <meta name="description" content="A simple, professional Hello World test page." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta property="og:title" content="Hello World Test" />
+  <meta property="og:description" content="A simple, professional Hello World test page." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://agentic-7797d106.vercel.app" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3Ccircle cx='50' cy='50' r='46' fill='url(%23g)'/%3E%3Ctext x='50' y='58' font-size='44' text-anchor='middle' fill='white' font-family='system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif' %3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">⚡</span>
+        <span class="brand-name">Hello World</span>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-small" href="https://agentic-7797d106.vercel.app" rel="noopener">Live</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Hello World Test</h1>
+        <p class="subtitle">A crisp, professional starter ready to ship.</p>
+        <div class="actions">
+          <a class="btn" href="#about">Learn more</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="backdrop" aria-hidden="true"></div>
+    </section>
+
+    <section id="about" class="section container">
+      <h2>About</h2>
+      <p>
+        This is a minimal static website demonstrating a clean layout and modern styling.
+        Customize the content to suit your needs and deploy anywhere.
+      </p>
+      <ul class="features">
+        <li>Responsive, accessible layout</li>
+        <li>Zero-JS, fast to load</li>
+        <li>Ready for production on Vercel</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="section container">
+      <h2>Contact</h2>
+      <p>
+        This is a demo. Replace this section with your preferred contact method.
+      </p>
+      <a class="btn" href="mailto:hello@example.com">Email us</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="y"></span> Hello World Test</span>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Update year without frameworks
+    (function(){
+      var el = document.getElementById('y');
+      if (el) el.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

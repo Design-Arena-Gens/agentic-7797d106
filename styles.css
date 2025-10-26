@@ -1,0 +1,139 @@
+/*
+  Minimal professional theme
+  - System font stack
+  - Accessible contrast
+  - Subtle depth & motion
+*/
+
+:root {
+  --bg: #0b1020;
+  --bg-elev: #0f162f;
+  --text: #e6e8ee;
+  --muted: #b6bed2;
+  --primary: #0ea5e9; /* sky-500 */
+  --primary-2: #8b5cf6; /* violet-500 */
+  --ring: color-mix(in oklab, var(--primary) 60%, white);
+  --shadow: 0 10px 30px rgba(2, 6, 23, 0.35);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 800px at 80% -10%, color-mix(in oklab, var(--primary) 15%, var(--bg)), transparent 60%),
+              radial-gradient(1000px 700px at -10% 20%, color-mix(in oklab, var(--primary-2) 12%, var(--bg)), transparent 60%),
+              var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  backdrop-filter: blur(8px);
+  background: color-mix(in oklab, var(--bg), #ffffff 2%);
+  border-bottom: 1px solid color-mix(in oklab, var(--bg), #ffffff 6%);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+.logo { filter: drop-shadow(0 4px 10px rgba(14,165,233,.35)); }
+.brand-name { letter-spacing: .2px; }
+
+.nav { display: inline-flex; align-items: center; gap: 16px; }
+.nav a { color: var(--text); text-decoration: none; opacity: .9; }
+.nav a:hover { opacity: 1; }
+
+.hero {
+  position: relative;
+  padding: 88px 0 72px;
+  text-align: center;
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(40px, 7vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.subtitle {
+  margin: 0 auto 26px;
+  color: var(--muted);
+  max-width: 52ch;
+}
+.actions { display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+.backdrop {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(800px 300px at 50% -10%, color-mix(in oklab, var(--primary) 20%, transparent), transparent 70%),
+    radial-gradient(400px 200px at 75% 0%, color-mix(in oklab, var(--primary-2) 25%, transparent), transparent 60%);
+  mask: linear-gradient(#000, transparent 65%);
+}
+
+.section { padding: 56px 0; }
+.section h2 { margin: 0 0 10px; font-size: clamp(24px, 4vw, 32px); }
+.section p { margin: 0 0 18px; color: var(--muted); }
+
+.features {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; margin: 18px 0 0;
+}
+.features li {
+  list-style: none;
+  background: var(--bg-elev);
+  border: 1px solid color-mix(in oklab, var(--bg), #ffffff 10%);
+  border-radius: 12px; padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  display: inline-block; padding: 10px 16px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: white; text-decoration: none; font-weight: 600;
+  border: 1px solid color-mix(in oklab, var(--primary), white 12%);
+  box-shadow: var(--shadow);
+  transition: transform .12s ease, box-shadow .12s ease, filter .2s ease;
+}
+.btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.btn:active { transform: translateY(0); filter: brightness(.98); }
+
+.btn-ghost {
+  background: transparent; color: var(--text);
+  border: 1px solid color-mix(in oklab, var(--bg), #ffffff 18%);
+}
+
+.btn-small { padding: 8px 12px; font-weight: 600; border-radius: 8px; }
+
+.site-footer {
+  border-top: 1px solid color-mix(in oklab, var(--bg), #ffffff 6%);
+  margin-top: 36px;
+}
+.footer-inner {
+  padding: 22px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.to-top { color: var(--muted); text-decoration: none; }
+.to-top:hover { color: var(--text); }
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f7fb;
+    --bg-elev: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --shadow: 0 10px 24px rgba(2, 6, 23, 0.12);
+  }
+  body {
+    background: radial-gradient(1100px 700px at 80% -10%, color-mix(in oklab, var(--primary) 12%, var(--bg)), transparent 60%),
+                radial-gradient(900px 600px at -10% 20%, color-mix(in oklab, var(--primary-2) 10%, var(--bg)), transparent 60%),
+                var(--bg);
+  }
+}
